@@ -1,25 +1,31 @@
-"""Your Dog's One-Line Yelp Review of Living With You: prints one review line.
+"""One dog, one household, one brutally honest star rating.
 
-A single Yelp-style line (176 characters, under the 199 limit) from the
-dog's point of view: four stars, the warm couch, the chicken crumbs and
-daily walks as highlights, and one star lost for vacuuming during nap
-o'clock and closing the bathroom door.
+The review below is the whole entry: four stars for the warm couch,
+the elite chicken crumbs and the daily walks, with the fifth star
+withheld over vacuuming at nap o'clock and the closed bathroom door.
+Writing it out is deliberately boring so the joke does all the work.
 """
-import os
 
-LINE = (
+from os import environ, makedirs
+from os.path import join
+
+REVIEW = (
     "★★★★☆ Would live here again: human shares warm couch, drops elite "
     "chicken crumbs, walks me daily; loses one star for vacuuming during "
     "nap o'clock and closing the bathroom door."
 )
+MAX_CHARS = 199
 
 
-def main():
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+def emit_review():
+    # Guard the gate locally: a line over the cap scores nothing at all.
+    if not 1 <= len(REVIEW) <= MAX_CHARS:
+        raise ValueError(f"review is {len(REVIEW)} chars, cap is {MAX_CHARS}")
+    target_dir = environ.get("OUTPUT_DIR", "/output")
+    makedirs(target_dir, exist_ok=True)
+    with open(join(target_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(REVIEW)
 
 
 if __name__ == "__main__":
-    main()
+    emit_review()

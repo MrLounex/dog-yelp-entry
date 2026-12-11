@@ -4,7 +4,11 @@
 [![rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/MrLounex/dog-yelp-entry/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 [![reward](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/MrLounex/dog-yelp-entry/reward.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 
-A tiny program that writes exactly one line to `/output/entry.txt` (UTF-8, 176 characters): a dog's four-star Yelp-style review of living with its human, for the Your Dog's One-Line Yelp Review of Living With You bounty.
+Four stars, not five: the couch is warm and the chicken crumbs are
+elite, but somebody vacuums during nap o'clock and shuts the bathroom
+door. `main.py` writes that verdict as a single 176-character line to
+`/output/entry.txt` (UTF-8), under the 199-character cap, and refuses
+to write anything longer.
 
 ## Run it
 
